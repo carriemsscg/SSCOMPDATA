@@ -1,0 +1,27 @@
+﻿Private Sub Worksheet_BeforeDoubleClick(ByVal Target As Range, Cancel As Boolean)
+
+    Dim tbl As ListObject
+    Dim idCol As ListColumn
+    
+    Set tbl = Me.ListObjects("compsTbl")
+    Set idCol = tbl.ListColumns("Facility ID") ' <-- Column M header name
+
+    ' Only trigger inside table rows (optional but cleaner)
+    If Intersect(Target, tbl.DataBodyRange) Is Nothing Then Exit Sub
+
+    ' Anchor to the facility ID column (Column M in the table)
+    Set clickedCell = Intersect(Target.EntireRow, idCol.DataBodyRange)
+
+    ' Guard: no ID = do nothing
+    If Len(Trim$(CStr(clickedCell.Value))) = 0 Then Exit Sub
+
+    ' Store context
+    idVal = clickedCell.Value
+    Set idValCell = clickedCell
+
+    ' Launch form
+    EnterMeasure.Show
+
+    Cancel = True
+
+End Sub

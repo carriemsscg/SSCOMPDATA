@@ -1,0 +1,24 @@
+﻿Option Explicit
+
+Private Sub Worksheet_BeforeDoubleClick(ByVal Target As Range, Cancel As Boolean)
+
+    Dim tbl As ListObject
+
+    Set tbl = Me.ListObjects("tblMeasure")
+
+    ' Only respond to double-clicks inside the table body
+    If Intersect(Target, tbl.DataBodyRange) Is Nothing Then Exit Sub
+
+    ' Capture the absolute worksheet row being edited
+    enterRow = Target.row
+
+    ' Guard: no ID = no edit
+    If Len(Trim$(CStr(Me.Cells(enterRow, 1).Value))) = 0 Then Exit Sub
+
+    ' Launch UpdateMeasure
+    UpdateMeasure.Show
+
+    ' Prevent Excel edit mode
+    Cancel = True
+
+End Sub
